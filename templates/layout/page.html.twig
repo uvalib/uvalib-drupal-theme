@@ -136,7 +136,10 @@
 
 	<div id="main-container" class="{{ main_classes|join(' ') }}">
 		<div id="main-container-inner" class="w3-row main-container-inner {{ website_width }}">
-			{% if page.breadcrumb|render|striptags|trim %}
+			{# Drupal 11 renders Views blocks as lazy-built placeholders (ViewsBlockBase::createPlaceholder()).
+			   Keep the placeholder tag when testing for content, or striptags removes it, the region reads as
+			   empty and the sitewide alert block placed here is never printed. #}
+			{% if page.breadcrumb|render|striptags('<drupal-render-placeholder>')|trim %}
 				<div class="w3-row w3-breadcrumb {{ color_breadcrumb }}">
 					{{ page.breadcrumb }}
 				</div>
